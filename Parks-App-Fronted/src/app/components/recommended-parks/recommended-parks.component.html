@@ -1,0 +1,92 @@
+<div class="park-viewer-container">
+ <section class="top-section">
+    <h2 class="page-title">⭐ Recommended Parks</h2>
+  </section>
+
+  <main class="page-layout">
+    <aside class="chat-sidebar">
+      <app-parks-chat></app-parks-chat>
+    </aside>
+
+    <section class="content-area">
+
+      @if (parks && parks.length > 0) {
+
+        <section class="parks-grid">
+
+          @for (park of parks; track $index) {
+
+            <article class="park-card">
+
+              <!-- תמונה -->
+              <div class="park-image-wrapper">
+                <img
+                  [src]="'data:image/jpeg;base64,' + park.imageBase64"
+                  class="park-image"
+                  alt="Park"
+                />
+                @if (isLoggedIn) {
+                <app-favorite-button [parkId]="park.id" class="favorite-icon-overlay">
+                </app-favorite-button>
+              }
+              </div>
+
+              <!-- תוכן -->
+              <div class="park-info">
+
+                <!-- שם הפארק -->
+                <h3 class="park-title">{{ park.name }}</h3>
+
+                <!-- עיר -->
+                <p class="park-city">
+                  {{ park.city?.name }}
+                </p>
+
+                <!-- מעלה -->
+                <div class="uploader">
+                  <img
+                    *ngIf="park.userDTO?.imageBase64"
+                    class="uploader-img"
+                    [src]="'data:image/jpeg;base64,' + park.userDTO.imageBase64"
+                  />
+                  <div class="uploader-details">
+                    <span class="label">Uploaded by </span><br>
+                    <span class="uploader-name">{{ park.userDTO?.name }}</span>
+                  </div>
+                </div>
+
+                <!-- כפתור -->
+                <button class="details-button" (click)="showDetails(park)">
+                  View All Reports
+                </button>
+
+                <!-- <div class="favorites-wrapper">
+                  <button class="details-button secondary" (click)="addToFavorites(park)">
+                    ❤️ Add to my favorites
+                  </button>
+                </div> -->
+
+              </div>
+
+            </article>
+
+          }
+
+        </section>
+
+      } @else {
+
+        <div class="no-parks-message empty-state">
+          There's currently not enough data to show recommendations.
+        </div>
+
+      }
+
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Park Share Vibe © 2024. All rights reserved.</p>
+  </footer>
+</div>
